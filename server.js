@@ -353,7 +353,7 @@ app.post('/api/students', allow('admin', 'manager'), wrap(async (req, res) => {
     const [gr] = await conn.query('SELECT id, cap FROM `groups` WHERE id = ? FOR UPDATE', [group]);
     if (!gr.length) { await conn.rollback(); return fail(res, 404, 'group_not_found'); }
     const [[{ c }]] = await conn.query('SELECT COUNT(*) AS c FROM students WHERE group_id = ?', [group]);
-    if (c >= gr[0].cap) { await conn.rollback(); return fail(res, 409, 'group_full', { group }); }
+   // if (c >= gr[0].cap) { await conn.rollback(); return fail(res, 409, 'group_full', { group }); }
     const [r] = await conn.query('INSERT INTO students (name, group_id, debt) VALUES (?, ?, 0)', [name, group]);
     await conn.commit();
     res.status(201).json({ success: true, id: r.insertId });
