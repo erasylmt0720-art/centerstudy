@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CenterStudy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Кіру / тіркелу -->
+<div class="auth" id="auth" hidden></div>
+
+<!-- Қосымша -->
+<div id="app" hidden>
+  <header>
+    <h1>CenterStudy<small id="brand-sub"></small></h1>
+    <div class="header-right">
+      <span class="clock" id="clock"></span>
+      <div id="hdr-lang"></div>
+      <div class="me" id="me"></div>
+    </div>
+  </header>
+  <nav role="tablist" id="tabs"></nav>
+  <main>
+    <div class="stats-grid" id="stats"></div>
+    <div id="view"></div>
+  </main>
+</div>
+
+<!-- Модальды терезе -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head"><h3 id="modal-title"></h3><button class="icon-btn" id="modal-x" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="i18n.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
